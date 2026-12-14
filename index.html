@@ -3,130 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaka Barber - Booking & Management</title>
+<title>Shaka Barber</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0a0a0a;color:#fff}
-.top{background:#111;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d4af37;position:sticky;top:0;z-index:10}
-.top b{font-size:24px;letter-spacing:2px}.top b span{color:#d4af37}.top small{color:#aaa;display:block;font-size:12px}
-.top button{background:#333;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:800}
-.hero{background:linear-gradient(180deg,#1a1405,#0a0a0a);padding:26px 16px;text-align:center}
-.hero h1{margin:0;font-size:38px;letter-spacing:3px}.hero h1 span{color:#d4af37}.hero p{color:#bbb;margin:8px 0;font-size:15px}
-.wrap{max-width:760px;margin:auto;padding:16px 16px 50px}
-.card{background:#f8f3e8;color:#111;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.card h2{margin:0;font-size:22px;color:#111}.card h2 span{color:#b9972f}.desc{color:#666;font-size:14px;margin:8px 0;line-height:1.6}
-label{font-size:12px;font-weight:800;display:block;margin:18px 0 8px;color:#333;letter-spacing:.6px}
-input,select,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#111;font-size:16px}
-.btn{width:100%;padding:16px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer}
-.gold{background:#d4af37;color:#111}.green{background:#25D366;color:#fff}.red{background:#ef4444;color:#fff}.grey{background:#e5e5e5;color:#111}.dark{background:#111;color:#d4af37}
-.tabs{display:flex;gap:10px}.tabs button{flex:1;padding:14px 6px;border:0;border-radius:12px;background:#eee;color:#111;font-weight:800;font-size:14px}.tabs button.active{background:#111;color:#d4af37}
-.item{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;margin-top:12px}
-.item-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}.menunggu{background:#fef3c7;color:#92400e}.diatur{background:#dbeafe;color:#1e40af}.diterima{background:#dcfce7;color:#166534}.ditolak{background:#fee2e2;color:#991b1b}.selesai{background:#111;color:#d4af37}
-.hidden{display:none}.muted{color:#777;font-size:13px;line-height:1.6}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}.sum{padding:16px;border-radius:14px;background:#fff;border:1px solid #eee;text-align:center}.sum small{color:#888}.sum b{font-size:20px;color:#111;display:block;margin-top:6px}
-.stars{font-size:34px;letter-spacing:6px}.stars span{cursor:pointer;color:#d4af37}
-.chart{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 8px 0;border-bottom:2px solid #ddd;margin-top:10px}
-.bar-wrap{flex:1;text-align:center}.bar{background:#d4af37;color:#111;font-weight:800;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;margin:auto;width:80%;font-size:11px;min-height:30px}
-.point-bar{height:16px;background:#eee;border-radius:99px;overflow:hidden;margin-top:10px}.point-fill{height:100%;background:#d4af37}
-.price-box{background:#111;color:#fff;border-radius:14px;padding:16px;margin-top:14px}.price-box b{color:#d4af37;font-size:22px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F2F2F5;color:#111;padding-bottom:100px}
+.top{position:sticky;top:0;z-index:30;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.top b{font-size:20px;letter-spacing:1px}.top button{border:1px solid #111;background:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
+.wrap{max-width:720px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card h2{margin:0;font-size:22px}.gold{color:#C9A86A}
+label{font-size:11px;font-weight:800;letter-spacing:.6px;color:#666;display:block;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #E5E5E5;border-radius:12px;background:#F8F8F8;font-size:15px}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer}
+.btn-black{background:#111;color:#fff}.btn-gold{background:#C9A86A;color:#111}.btn-outline{background:#fff;border:1.5px solid #111;color:#111}.btn-red{background:#FF3B30;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:10px 14px;border:1px solid #E5E5E5;background:#fff;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}.chip.active{background:#C9A86A;border-color:#C9A86A;color:#111}
+.barber-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #EEE;border-radius:16px;padding:12px;cursor:pointer}.barber-row.active{border:2px solid #C9A86A}.avatar{width:52px;height:52px;border-radius:50%;background:#C9A86A;color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
+.item{background:#fff;border:1px solid #EEE;border-radius:14px;padding:14px;margin-top:10px}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#FFF3D6;color:#8A7A4A}
+.hidden{display:none}.muted{color:#888;font-size:13px;line-height:1.5}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.sum{background:#fff;border:1px solid #EEE;border-radius:14px;padding:12px;text-align:center}.sum small{color:#999}.sum b{display:block;margin-top:4px}
+.progress{height:10px;background:#EEE;border-radius:99px;overflow:hidden}.fill{height:100%;background:#C9A86A}
+.promo{display:flex;background:#111;color:#fff;border-radius:18px;overflow:hidden;margin-top:14px}.promo-logo{width:42%;background:#C9A86A;color:#111;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:20px;line-height:1.1;padding:14px}.promo div{padding:14px}
+.cat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.cat div{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}.cat b{font-size:22px}
+.track{display:flex;justify-content:space-between;margin:14px 0;text-align:center;font-size:11px}.dot{width:30px;height:30px;border-radius:50%;background:#C9A86A;color:#111;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:800}.dot.off{background:#E5E5E5;color:#999}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:12px;border:1px solid #E5E5E5;background:#fff;border-radius:12px;font-weight:800}.tabs button.active{background:#111;color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:76px;background:#fff;border-top:1px solid #EEE;padding:12px 16px;z-index:40}.sticky-inner{max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EEE;padding:10px 0 14px;z-index:50;display:flex;justify-content:space-around}.bottomnav button{background:none;border:0;font-size:11px;font-weight:700;color:#888}.bottomnav button.active{color:#111}.bottomnav span{display:block;font-size:22px}
+.logo-hero{background:#111;color:#C9A86A;padding:36px 18px;text-align:center;border-radius:18px}.logo-hero h1{margin:0;font-size:48px;font-weight:900;letter-spacing:3px;line-height:1}
+.logo-box{background:#111;color:#C9A86A;border-radius:14px;padding:22px;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><div><b>SHAKA <span>BARBER</span></b><small id="topUser">Belum Login • Silakan Login Dulu</small></div><button onclick="logout()" id="btnLogout" class="hidden">Logout</button></div>
-<div class="hero"><h1>SHAKA <span>BARBER</span></h1><p>✂️ Potong Rambut • Komplit • Kumis / Jenggot</p><p style="font-size:13px;color:#999;">Outlet • Panggil ke Rumah • Booking Online</p></div>
+<div class="top"><div><b>SHAKA BARBER</b><small id="topUser" style="color:#888;">Belum Login</small></div><button onclick="logout()" id="btnLogout" class="hidden">Logout</button></div>
 <div class="wrap">
 
+<!-- LOGIN - TANPA FOTO, LOGO TULISAN -->
 <div id="page-login">
-<div class="card"><h2>🔐 <span>Login</span> Shaka Barber</h2><p class="desc">Pakai Nama & Nomor HP. Customer baru otomatis masuk database & bisa ditarik PDF.</p>
-<label>NAMA LENGKAP</label><input id="loginNama" placeholder="Contoh: Rama">
-<label>NOMOR HP / WA</label><input id="loginHP" placeholder="Contoh: 08123456789">
-<label>MASUK SEBAGAI</label>
-<div class="tabs" style="margin-top:10px;"><button id="roleCustomer" class="active" onclick="setRole('customer',this)">👤 Customer</button><button onclick="setRole('barberman',this)">✂️ Barberman</button><button onclick="setRole('admin',this)">🛠️ Admin</button></div>
-<div id="adminInfo" class="hidden" style="background:#fff7d6;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;color:#7c5e00;">Demo Admin: <b>Admin Shaka / 081200000001</b><br>Demo Barberman: <b>Raka / Dimas / Fajar</b> - HP bebas</div>
-<button class="btn gold" onclick="doLogin()">MASUK →</button>
-</div>
-<div class="card"><h2>💈 <span>Daftar Harga</span> Shaka Barber</h2>
-<div class="price-box"><b>DI OUTLET</b><div style="margin-top:10px;display:flex;justify-content:space-between;"><span>Potong Rambut</span><b>Rp 25.000</b></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><span>Komplit</span><b>Rp 35.000</b></div></div>
-<div class="price-box" style="background:#2a2110;"><b>PANGGILAN KE RUMAH</b><div style="margin-top:10px;display:flex;justify-content:space-between;"><span>Potong Rambut</span><b>Rp 35.000</b></div><div style="display:flex;justify-content:space-between;margin-top:8px;"><span>Komplit</span><b>Rp 45.000</b></div></div>
-<div class="item"><div class="item-row"><div><b>Charge Tambahan Potong Kumis / Jenggot</b><div class="muted">Ditambah ke harga di atas kalau centang</div></div><b>+ Rp 10.000</b></div></div>
-<div class="item"><div class="item-row"><div><b>🎁 Kumpulin Point</b><div class="muted">1x Cukur = 1 Point • 10 Point = Gratis Cukur 1x</div></div><b style="color:#b9972f;">GRATIS</b></div></div>
-</div>
+<div class="card" style="padding:0;overflow:hidden;">
+<div class="logo-hero"><h1>SHAKA<br>BARBER</h1><div style="margin-top:12px;font-size:13px;letter-spacing:4px;color:#fff;">POTONG • RAPI • GANTENG</div><div style="margin-top:16px;display:inline-block;background:#C9A86A;color:#111;padding:10px 24px;border-radius:999px;font-weight:900;letter-spacing:2px;">LOGIN</div></div>
+<div style="padding:18px;"><h2 style="font-weight:400;font-size:18px;">Masuk ke akun kamu</h2>
+<label>EMAIL ATAU NOMOR TELEPON</label><input id="loginNama" placeholder="Contoh: Rama / rama@email.com">
+<label>KATA SANDI / NOMOR HP</label><input id="loginHP" placeholder="Contoh: 08123456789">
+<label>MASUK SEBAGAI</label><div class="tabs"><button class="active" onclick="setRole('customer',this)">Customer</button><button onclick="setRole('barberman',this)">Barberman</button><button onclick="setRole('admin',this)">Admin</button></div>
+<p class="muted" id="adminInfo" style="display:none;">Demo Admin: Admin Shaka / 081200000001<br>Demo Barberman: Raka / Dimas / Fajar</p>
+<button class="btn btn-black" onclick="doLogin()">Masuk</button>
+<p style="text-align:center;" class="muted">Lupa kata sandi?<br><br>Belum punya akun?<br><b style="color:#111;">Daftar</b></p></div></div>
 </div>
 
+<!-- CUSTOMER -->
 <div id="page-customer" class="hidden">
-<div class="card"><h2>👋 Halo, <span id="custNama">Customer</span>!</h2>
-<div style="display:flex;justify-content:space-between;"><span><b>Poin Kamu</b></span><b id="custPoint" style="color:#b9972f;">0 dari 10 Poin</b></div>
-<div class="point-bar"><div class="point-fill" id="custPointBar" style="width:0%"></div></div>
-<p class="muted" id="custPointTxt">Cukur 1x = 1 point. Kumpulin 10 point, gratis cukur 1x!</p>
-<button class="btn gold hidden" id="btnTukarPoint" onclick="tukarPoint()">🎁 TUKAR 10 POIN = GRATIS CUKUR 1X</button>
-<div class="grid3"><div class="sum"><small>Total Cukur</small><b id="custTotalCukur">0</b></div><div class="sum"><small>Booking Aktif</small><b id="custAktif">0</b></div><div class="sum"><small>Review Kamu</small><b id="custReview">0</b></div></div>
-</div>
-<div class="card"><h2>📅 <span>Booking</span> Cukur</h2>
-<label>MAU CUKUR DIMANA?</label><div class="tabs"><button id="locOutlet" class="active" onclick="setLokasi('Outlet',this)">🏠 Di Outlet</button><button id="locRumah" onclick="setLokasi('Panggilan',this)">🚗 Panggil ke Rumah</button></div>
-<label>LAYANAN</label><select id="bookLayanan" onchange="updateHarga()"><option value="Potong Rambut">Potong Rambut</option><option value="Komplit">Komplit</option><option value="Gratis">Paket Gratis (Tukar Poin) - Rp 0</option></select>
-<label style="display:flex;gap:10px;align-items:center;"><input type="checkbox" id="bookKumis" onchange="updateHarga()" style="width:22px;height:22px;"> <span style="font-size:15px;color:#111;">Tambah Potong Kumis / Jenggot + Rp 10.000</span></label>
-<label>TANGGAL</label><input id="bookTgl" type="date">
-<label>JAM YANG DIMAU</label><input id="bookJam" type="time" value="10:00">
-<label>KURSI (Kalau di Outlet)</label><select id="bookKursi"><option>Kursi 1</option><option>Kursi 2</option><option>Kursi 3</option><option>Kursi 4</option></select>
+<div style="display:flex;justify-content:space-between;align-items:center;"><div><h1 style="margin:0;font-size:34px;">Hello, <span id="custNama">Rama</span></h1></div><div style="font-size:24px;">🔔<span style="color:#FF3B30;font-size:10px;">●</span></div></div>
+<input id="searchHome" placeholder="Cari barbershop, layanan, barber..." oninput="filterHome(this.value)" style="background:#EDEDEF;border-radius:999px;margin-top:14px;">
+<div class="promo"><div class="promo-logo">SHAKA<br>BARBER</div><div><small>PROMO SEPTEMBER</small><br><b>Diskon 20% Potong Pertama</b><div class="muted" style="color:#ccc;">Pakai kode: RAME20 • Berlaku s.d 30 Sep</div><button class="btn btn-gold" style="padding:10px;margin-top:10px;" onclick="klaimPromo()">Klaim Sekarang</button></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;"><h2>Kategori</h2><span class="gold" style="font-weight:700;">Lihat Semua ›</span></div>
+<div class="cat"><div onclick="setLayananFromCat('Potong Rambut')"><b>✂️</b><div>Potong Rambut</div></div><div onclick="setLayananFromCat('Komplit')"><b>📋</b><div>Komplit</div></div><div onclick="setLayananFromCat('Kumis')"><b>🥸</b><div>Kumis Jenggot</div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;"><b>Points <span id="custPoint">0 / 10</span></b><b class="gold" id="custPct">0%</b></div><div class="progress" style="margin-top:8px;"><div class="fill" id="custPointBar" style="width:0%"></div></div><p class="muted" id="custPointTxt">Cukur 1x = 1 point.</p><button class="btn btn-gold hidden" id="btnTukarPoint" onclick="tukarPoint()">TUKAR 10 POIN = GRATIS CUKUR 1X</button></div>
+<div style="display:flex;justify-content:space-between;margin-top:18px;"><h2>Daftar Harga</h2></div>
+<div class="card" style="display:flex;justify-content:space-between;"><div><b>Outlet Potong Rambut</b><div><b style="color:#111;">Rp 25.000</b><div class="muted">Komplit Rp 35.000</div></div></div><div style="text-align:right;"><b>Panggilan Potong Rambut</b><div><b style="color:#111;">Rp 35.000</b><div class="muted">Komplit Rp 45.000</div></div></div></div>
+<div class="card"><b>Tambah Kumis Jenggot + Rp 10.000</b><div class="muted">Komplit + Kumis = Rp 45.000 (Outlet)</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:18px;"><h2>Barber Terdekat</h2><span class="gold" style="font-weight:700;">Lihat Semua ›</span></div>
+<div class="card" id="barberListHome"></div>
+<div class="card"><h2>Booking <span class="gold">Cukur</span></h2>
+<label>PILIH BARBER</label><div id="barberPicker"></div>
+<label>MAU CUKUR DIMANA?</label><div class="tabs"><button id="locOutlet" class="active" onclick="setLokasi('Outlet',this)">Outlet</button><button id="locRumah" onclick="setLokasi('Panggilan',this)">Panggil ke Rumah</button></div>
+<label>PILIH LAYANAN</label><div class="chips" id="layananChips"><button class="chip active" onclick="setLayanan('Potong Rambut',this)">Potong Rambut</button><button class="chip" onclick="setLayanan('Komplit',this)">Komplit</button><button class="chip" onclick="setLayanan('Gratis',this)">Gratis (Tukar Poin)</button></div>
+<label style="display:flex;gap:10px;align-items:center;"><input type="checkbox" id="bookKumis" onchange="updateHarga()" style="width:20px;"> <span style="font-size:14px;">Tambah Kumis Jenggot + Rp 10.000</span></label>
+<label>PILIH TANGGAL</label><div class="chips" id="tglChips"></div>
+<label>PILIH WAKTU</label><div class="chips" id="jamChips"></div>
+<label>PILIH KURSI</label><div class="chips" id="kursiChips"></div>
 <label>ALAMAT (Wajib kalau Panggil ke Rumah)</label><input id="bookAlamat" placeholder="Isi alamat lengkap">
-<label>CATATAN MODEL</label><input id="bookCatatan" placeholder="Contoh: Model fade, samping tipis">
-<div class="price-box"><div style="display:flex;justify-content:space-between;"><span id="hargaLabel">Harga Layanan</span><b id="hargaTampil">Rp 25.000</b></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:#ccc;"><span>Total Pembayaran</span><b id="totalTampil" style="font-size:20px;">Rp 25.000</b></div></div>
-<button class="btn gold" onclick="buatBooking()">📅 KIRIM BOOKING KE ADMIN</button>
-<p class="muted">Setelah booking, admin akan atur barberman, kursi & jam final. Kamu tinggal tunggu WA / notif.</p>
+<label>CATATAN MODEL</label><input id="bookCatatan" placeholder="Contoh: Fade, samping tipis">
 </div>
-<div class="card"><h2>📋 <span>Booking</span> Saya</h2><div id="listBookingCust"></div></div>
-<div class="card"><h2>⭐ <span>Kasih</span> Review</h2><p class="desc">Review barberman yang cukur kamu + review outlet untuk Google Maps.</p>
-<label>BARBERMAN</label><select id="revBarber"><option>Raka</option><option>Dimas</option><option>Fajar</option></select>
-<label>BINTANG</label><div class="stars" id="starsInput"><span onclick="setBintang(1)">☆</span><span onclick="setBintang(2)">☆</span><span onclick="setBintang(3)">☆</span><span onclick="setBintang(4)">☆</span><span onclick="setBintang(5)">☆</span></div>
-<label>ULASAN</label><textarea id="revText" placeholder="Contoh: Rapi banget, ramah, tempatnya nyaman!"></textarea>
-<button class="btn gold" onclick="kirimReview()">⭐ KIRIM REVIEW</button>
-<button class="btn green" onclick="shareGoogleMaps()">⭐ REVIEW OUTLET DI GOOGLE MAPS</button>
-<div id="listReviewCust"></div>
-</div>
+<div class="card"><h2>Booking <span class="gold">Saya</span></h2><div id="listBookingCust"></div></div>
+<div class="card"><h2>Review <span class="gold">Barber</span></h2><label>BARBERMAN</label><select id="revBarber"><option>Raka</option><option>Dimas</option><option>Fajar</option></select><label>BINTANG</label><div style="font-size:32px;color:#C9A86A;" id="starsInput"><span onclick="setBintang(1)">☆</span><span onclick="setBintang(2)">☆</span><span onclick="setBintang(3)">☆</span><span onclick="setBintang(4)">☆</span><span onclick="setBintang(5)">☆</span></div><label>ULASAN</label><textarea id="revText" placeholder="Rapi banget, ramah!"></textarea><button class="btn btn-black" onclick="kirimReview()">KIRIM ULASAN</button><button class="btn btn-outline" onclick="shareGoogleMaps()">REVIEW DI GOOGLE MAPS</button><div id="listReviewCust"></div></div>
 </div>
 
+<!-- ADMIN -->
 <div id="page-admin" class="hidden">
-<div class="card"><h2>📊 <span>Dashboard</span> Admin</h2>
-<div class="grid3"><div class="sum"><small>Booking Hari Ini</small><b id="admHariIni">0</b></div><div class="sum"><small>Omset Hari Ini</small><b id="admOmsetHari">Rp 0</b></div><div class="sum"><small>Total Customer</small><b id="admTotalCust">0</b></div></div>
-<div class="grid3"><div class="sum"><small>Omset Minggu Ini</small><b id="admOmsetMinggu">Rp 0</b></div><div class="sum"><small>Omset Bulan Ini</small><b id="admOmsetBulan">Rp 0</b></div><div class="sum"><small>Barberman Aktif</small><b>3</b></div></div>
-<div class="chart" id="chartAdmin"></div><p class="muted">Grafik Omset Per Minggu - otomatis dari booking Selesai.</p>
-</div>
-<div class="card"><h2>📥 <span>Booking Masuk</span> - Atur Barberman</h2><p class="desc">Alur: Customer Booking → Admin Atur (Barberman, Kursi, Jam) → Barberman Terima / Tolak → Admin Info ke Customer → Barberman Selesai</p><div id="listBookingAdmin"></div></div>
-<div class="card"><h2>🔔 <span>Notif</span> Barberman</h2><div id="listNotifAdmin"></div></div>
-<div class="card"><h2>👥 <span>Database</span> Customer</h2><p class="desc">Semua customer yang pernah login / booking. Bisa ditarik PDF & WA Promo.</p><div id="listCustomerAdmin"></div>
-<button class="btn gold" onclick="downloadPDFCustomer()">📄 DOWNLOAD PDF DATABASE CUSTOMER</button>
-<button class="btn green" onclick="kirimWAAllCustomer()">📲 WA KE SEMUA CUSTOMER (Promo)</button>
-</div>
-<div class="card"><h2>📣 <span>Share Promo</span> ke WhatsApp</h2>
-<label>JUDUL PROMO</label><input id="promoJudul" placeholder="Contoh: PROMO SENIN GANTENG - Cukur Outlet 25rb aja!">
-<label>ISI PROMO</label><textarea id="promoIsi" placeholder="Contoh: Hari ini cukur di Shaka Barber, Outlet cuma 25rb, Panggilan 35rb!"></textarea>
-<button class="btn green" onclick="sharePromo()">📲 SHARE PROMO KE WHATSAPP</button>
-</div>
-<div class="card"><h2>✂️ <span>Arus</span> Barberman</h2><div id="listBarberAdmin"></div></div>
-<div class="card"><h2>⭐ <span>Review & Evaluasi</span> Barberman</h2><div id="listReviewAdmin"></div></div>
-<div class="card"><h2>💰 <span>Laporan Keuangan</span> - Per Barberman</h2><div id="listKeuanganAdmin"></div>
-<button class="btn gold" onclick="downloadPDFLaporan()">📄 DOWNLOAD PDF LAPORAN ADMIN</button>
-</div>
+<div class="card"><h2>Dashboard <span class="gold">Admin</span></h2><div class="grid3"><div class="sum"><small>Booking Hari Ini</small><b id="admHariIni">0</b></div><div class="sum"><small>Omset Hari Ini</small><b id="admOmsetHari">Rp 0</b></div><div class="sum"><small>Total Customer</small><b id="admTotalCust">0</b></div></div><div class="grid3" style="margin-top:10px;"><div class="sum"><small>Minggu Ini</small><b id="admOmsetMinggu">Rp 0</b></div><div class="sum"><small>Bulan Ini</small><b id="admOmsetBulan">Rp 0</b></div><div class="sum"><small>Barberman</small><b>3</b></div></div></div>
+<div class="card"><h2>Admin <span class="gold">Tracking</span></h2><div style="background:#EAF2FF;color:#2563EB;padding:10px 14px;border-radius:999px;font-weight:700;display:inline-block;">LIVE • Barber sedang dalam perjalanan</div><div class="logo-box" style="margin-top:12px;"><div style="font-size:28px;font-weight:900;letter-spacing:2px;">SHAKA BARBER</div><div style="color:#fff;font-size:13px;margin-top:6px;">Barber • 1,2 km • 5 mnt • Anda</div></div><div class="track"><div><div class="dot">✓</div>Menunggu<br>Admin</div><div><div class="dot">✓</div>Diatur<br>Admin</div><div><div class="dot">✓</div>Barberman<br>Menerima</div><div><div class="dot off">○</div>Selesai</div></div><div style="background:#EAF2FF;border-radius:14px;padding:12px;"><b>Admin</b> <span style="float:right;" class="muted">14:04</span><div>Barber sedang dalam perjalanan, estimasi 5 menit lagi. Siap konfirmasi job ini?</div></div></div>
+<div class="card"><h2>Booking <span class="gold">Masuk</span></h2><div id="listBookingAdmin"></div></div>
+<div class="card"><h2>Notif <span class="gold">Barberman</span></h2><div id="listNotifAdmin"></div></div>
+<div class="card"><h2>Database <span class="gold">Customer</span></h2><div id="listCustomerAdmin"></div><button class="btn btn-gold" onclick="downloadPDFCustomer()">DOWNLOAD PDF DATABASE</button><button class="btn btn-black" onclick="kirimWAAllCustomer()">WA KE SEMUA CUSTOMER</button></div>
+<div class="card"><h2>Share <span class="gold">Promo</span></h2><label>JUDUL PROMO</label><input id="promoJudul" placeholder="PROMO - Cukur Outlet 25rb aja!"><label>ISI PROMO</label><textarea id="promoIsi"></textarea><button class="btn btn-black" onclick="sharePromo()">SHARE PROMO KE WHATSAPP</button></div>
+<div class="card"><h2>Arus <span class="gold">Barberman</span> + Review + Keuangan</h2><div id="listBarberAdmin"></div><div id="listReviewAdmin"></div><div id="listKeuanganAdmin"></div><button class="btn btn-gold" onclick="downloadPDFLaporan()">DOWNLOAD PDF LAPORAN</button></div>
 </div>
 
+<!-- BARBERMAN -->
 <div id="page-barber" class="hidden">
-<div class="card"><h2>✂️ Halo, Barberman <span id="barberNama">-</span>!</h2>
-<div class="grid3"><div class="sum"><small>Penghasilan Hari Ini</small><b id="barbHari">Rp 0</b></div><div class="sum"><small>Minggu Ini</small><b id="barbMinggu">Rp 0</b></div><div class="sum"><small>Bulan Ini</small><b id="barbBulan">Rp 0</b></div></div>
-<div class="chart" id="chartBarber"></div>
-<div class="grid3"><div class="sum"><small>Job Selesai</small><b id="barbSelesai">0</b></div><div class="sum"><small>Rating</small><b id="barbRating">⭐ 0</b></div><div class="sum"><small>Job Ditolak</small><b id="barbTolak">0</b></div></div>
-</div>
-<div class="card"><h2>📥 <span>Job Masuk</span> Dari Admin</h2><p class="desc">Klik Terima kalau mau ambil, Tolak kalau nggak bisa. Admin langsung dapat notif.</p><div id="listJobBarber"></div></div>
-<div class="card"><h2>📋 <span>Job Saya</span></h2><div id="listJobSaya"></div></div>
-<div class="card"><h2>⭐ <span>Review Saya</span></h2><div id="listReviewBarber"></div></div>
+<div class="card"><h2>Halo, Barberman <span class="gold" id="barberNama">-</span></h2><div class="grid3"><div class="sum"><small>Hari Ini</small><b id="barbHari">Rp 0</b></div><div class="sum"><small>Minggu Ini</small><b id="barbMinggu">Rp 0</b></div><div class="sum"><small>Bulan Ini</small><b id="barbBulan">Rp 0</b></div></div><div class="grid3" style="margin-top:10px;"><div class="sum"><small>Selesai</small><b id="barbSelesai">0</b></div><div class="sum"><small>Rating</small><b id="barbRating">0</b></div><div class="sum"><small>Ditolak</small><b id="barbTolak">0</b></div></div></div>
+<div class="card"><h2>Detail <span class="gold">Job</span></h2><div id="detailJobBarber"></div></div>
+<div class="card"><h2>Job <span class="gold">Masuk</span></h2><div id="listJobBarber"></div></div>
+<div class="card"><h2>Job <span class="gold">Saya</span></h2><div id="listJobSaya"></div></div>
+<div class="card"><h2>Review <span class="gold">Saya</span></h2><div id="listReviewBarber"></div>
+<div style="margin-top:14px;"><b>Progres Poin</b><div class="muted">9 dari 10 poin • Hampir selesai!</div><div class="progress" style="margin-top:8px;"><div class="fill" style="width:90%"></div></div></div>
+<div style="margin-top:14px;"><b>Review Barber</b><div class="muted">Beri rating untuk barber</div><div style="font-size:28px;color:#C9A86A;">★★★☆☆ (4.5)</div></div>
+<div style="display:flex;gap:10px;"><button class="btn btn-red" style="flex:1;" onclick="tolakSemua()">Tolak</button><button class="btn btn-gold" style="flex:1;" onclick="terimaSemua()">Terima Job</button></div></div>
 </div>
 
 </div>
+
+<div class="sticky" id="stickyTotal"><div class="sticky-inner"><div><small>Total</small><br><b id="totalTampil" style="font-size:20px;">Rp 25.000</b><div class="muted" id="hargaTampil">Outlet • Potong Rambut</div></div><button class="btn btn-gold" style="width:auto;margin:0;padding:14px 20px;" onclick="buatBooking()">Konfirmasi Booking</button></div></div>
+
+<div class="bottomnav"><button class="active" onclick="goHome()"> <span>⌂</span>Home</button><button onclick="goBooking()"> <span>▦</span>Booking</button><button onclick="goAdmin()"> <span>◷</span>History</button><button onclick="logout()"> <span>○</span>Profile</button></div>
+
 <script>
-var ADMIN_NAMA='Admin Shaka'; var ADMIN_HP='081200000001';
-var BARBER_LIST=['Raka','Dimas','Fajar'];
+var ADMIN_NAMA='Admin Shaka',ADMIN_HP='081200000001',BARBER_LIST=['Raka','Dimas','Fajar'];
 var HARGA={Outlet:{'Potong Rambut':25000,'Komplit':35000},Panggilan:{'Potong Rambut':35000,'Komplit':45000}};
 var TAMBAHAN_KUMIS=10000;
-var currentUser=null; var currentRole='customer'; var lokasiPilih='Outlet'; var bintangPilih=5;
+var currentUser=null,currentRole='customer',lokasiPilih='Outlet',layananPilih='Potong Rambut',tglPilih='',jamPilih='13:00',kursiPilih='Kursi 3',barberPilih='Raka',bintangPilih=5;
 var bookings=JSON.parse(localStorage.getItem('shaka_bookings_v3')||'[]');
 var customers=JSON.parse(localStorage.getItem('shaka_customers_v3')||'[]');
 var reviews=JSON.parse(localStorage.getItem('shaka_reviews_v3')||'[]');
@@ -134,220 +118,38 @@ var notifs=JSON.parse(localStorage.getItem('shaka_notifs_v3')||'[]');
 function saveAll(){localStorage.setItem('shaka_bookings_v3',JSON.stringify(bookings));localStorage.setItem('shaka_customers_v3',JSON.stringify(customers));localStorage.setItem('shaka_reviews_v3',JSON.stringify(reviews));localStorage.setItem('shaka_notifs_v3',JSON.stringify(notifs));}
 function fmt(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function todayStr(){var d=new Date();var m=('0'+(d.getMonth()+1)).slice(-2);var day=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+day}
-function waLink(no,text){return 'https://wa.me/62'+String(no).replace(/^0/,'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(text)}
-function getHarga(){
-  var layanan=document.getElementById('bookLayanan').value;
-  if(layanan==='Gratis') return {base:0,tambah:0,total:0};
-  var base=HARGA[lokasiPilih][layanan]||0;
-  var tambah=document.getElementById('bookKumis').checked?TAMBAHAN_KUMIS:0;
-  return {base:base,tambah:tambah,total:base+tambah};
-}
-function updateHarga(){
-  var h=getHarga();
-  document.getElementById('hargaLabel').innerText='Harga Layanan ('+lokasiPilih+')';
-  document.getElementById('hargaTampil').innerText=fmt(h.base);
-  document.getElementById('totalTampil').innerText=fmt(h.total);
-}
-function setRole(r,el){currentRole=r;document.querySelectorAll('#page-login .tabs button').forEach(function(b){b.classList.remove('active')});el.classList.add('active');document.getElementById('adminInfo').classList.toggle('hidden',r!=='admin');}
-function setLokasi(l,el){lokasiPilih=l;document.getElementById('locOutlet').classList.toggle('active',l==='Outlet');document.getElementById('locRumah').classList.toggle('active',l==='Panggilan');updateHarga();}
-function setBintang(n){bintangPilih=n;var s=document.querySelectorAll('#starsInput span');s.forEach(function(el,i){el.innerText=i<n?'★':'☆'});}
-function logout(){currentUser=null;document.getElementById('page-login').classList.remove('hidden');['page-customer','page-admin','page-barber'].forEach(function(id){document.getElementById(id).classList.add('hidden')});document.getElementById('btnLogout').classList.add('hidden');document.getElementById('topUser').innerText='Belum Login • Silakan Login Dulu';}
-function doLogin(){
-  var nama=document.getElementById('loginNama').value.trim(); var hp=document.getElementById('loginHP').value.trim();
-  if(!nama||!hp){alert('Isi Nama & Nomor HP dulu!');return;}
-  if(currentRole==='admin' && !(nama===ADMIN_NAMA && hp===ADMIN_HP)){alert('Login Admin salah! Demo: Admin Shaka / 081200000001');return;}
-  if(currentRole==='barberman' && BARBER_LIST.indexOf(nama)===-1){alert('Barberman tidak ditemukan! Demo: Raka / Dimas / Fajar');return;}
-  currentUser={nama:nama,hp:hp,role:currentRole};
-  if(currentRole==='customer'){
-    var ex=customers.find(function(c){return c.hp===hp});
-    if(!ex){customers.push({nama:nama,hp:hp,point:0,totalCukur:0,joined:todayStr()});} else {ex.nama=nama;}
-    saveAll();
-  }
-  document.getElementById('topUser').innerText=nama+' • '+hp+' • '+currentRole;
-  document.getElementById('btnLogout').classList.remove('hidden');
-  document.getElementById('page-login').classList.add('hidden');
-  ['page-customer','page-admin','page-barber'].forEach(function(id){document.getElementById(id).classList.add('hidden')});
-  if(currentRole==='customer') document.getElementById('page-customer').classList.remove('hidden');
-  if(currentRole==='admin') document.getElementById('page-admin').classList.remove('hidden');
-  if(currentRole==='barberman') document.getElementById('page-barber').classList.remove('hidden');
-  renderAll(); alert('Selamat datang, '+nama+'! Kamu masuk sebagai '+currentRole);
-}
-function buatBooking(){
-  var layanan=document.getElementById('bookLayanan').value;
-  var tgl=document.getElementById('bookTgl').value||todayStr();
-  var jam=document.getElementById('bookJam').value||'10:00';
-  var kursi=document.getElementById('bookKursi').value;
-  var alamat=document.getElementById('bookAlamat').value;
-  var catatan=document.getElementById('bookCatatan').value;
-  var kumis=document.getElementById('bookKumis').checked;
-  if(lokasiPilih==='Panggilan' && !alamat){alert('Isi alamat rumah dulu kalau pilih Panggil ke Rumah!');return;}
-  var h=getHarga();
-  var harga=h.total;
-  var labelLayanan=layanan==='Gratis'?'Paket Gratis (Tukar Poin)':layanan+(kumis?' + Kumis / Jenggot':'');
-  if(layanan==='Gratis'){
-    var c=customers.find(function(x){return x.hp===currentUser.hp});
-    if(!c || c.point<10){alert('Point kamu belum 10! Point sekarang: '+(c?c.point:0));return;}
-    c.point-=10;
-  }
-  var b={id:Date.now(),custNama:currentUser.nama,custHP:currentUser.hp,lokasi:lokasiPilih,layanan:labelLayanan,layananAsli:layanan,kumis:kumis,harga:harga,tgl:tgl,jam:jam,kursi:lokasiPilih==='Outlet'?kursi:'-',alamat:alamat,catatan:catatan,status:'Menunggu Admin',barberman:'-',created:todayStr()};
-  bookings.unshift(b); saveAll(); renderAll();
-  var pesan='*SHAKA BARBER - BOOKING BARU*\n\nNama: '+b.custNama+'\nHP: '+b.custHP+'\nLayanan: '+b.layanan+'\nLokasi: '+b.lokasi+'\nTanggal: '+b.tgl+' Jam: '+b.jam+'\nKursi: '+b.kursi+'\nAlamat: '+(b.alamat||'-')+'\nCatatan: '+(b.catatan||'-')+'\nTotal: '+fmt(b.harga)+'\n\nMohon diatur admin ya 🙏';
-  window.open(waLink(ADMIN_HP,pesan),'_blank');
-  alert('Booking terkirim ke Admin! Total: '+fmt(harga));
-}
-function tukarPoint(){var c=customers.find(function(x){return x.hp===currentUser.hp}); if(!c||c.point<10){alert('Point belum 10!');return;} alert('Point 10 siap ditukar! Pilih layanan Paket Gratis di form booking ya.'); document.getElementById('bookLayanan').value='Gratis'; updateHarga(); document.getElementById('bookLayanan').scrollIntoView({behavior:'smooth'});}
-function kirimReview(){
-  var barber=document.getElementById('revBarber').value; var text=document.getElementById('revText').value.trim();
-  if(!text){alert('Isi ulasannya dulu!');return;}
-  reviews.unshift({id:Date.now(),custNama:currentUser.nama,barber:barber,bintang:bintangPilih,text:text,tgl:todayStr()});
-  saveAll(); renderAll(); alert('Terima kasih reviewnya! ⭐ '+bintangPilih);
-  document.getElementById('revText').value='';
-}
-function shareGoogleMaps(){
-  var link='https://maps.google.com/?q=Shaka+Barber';
-  window.open('https://wa.me/?text='+encodeURIComponent('⭐ Yuk review Shaka Barber di Google Maps! '+link),'_blank');
-}
-function aturBooking(id){
-  var b=bookings.find(function(x){return x.id===id}); if(!b) return;
-  var barber=prompt('Atur Barberman untuk '+b.custNama+' (Raka / Dimas / Fajar):','Raka'); if(!barber) return;
-  var kursi=prompt('Kursi berapa? (Kursi 1 / 2 / 3 / 4 atau - kalau Panggilan):', b.kursi||'Kursi 1'); if(!kursi) return;
-  var jam=prompt('Jam berapa? (Contoh 10:00):', b.jam); if(!jam) return;
-  b.barberman=barber; b.kursi=kursi; b.jam=jam; b.status='Diatur Admin';
-  saveAll(); renderAll();
-  var pesanBarber='*SHAKA BARBER - JOB BARU UNTUK KAMU*\n\nCustomer: '+b.custNama+' ('+b.custHP+')\nLayanan: '+b.layanan+'\nLokasi: '+b.lokasi+'\nTanggal: '+b.tgl+' Jam: '+b.jam+'\nKursi: '+b.kursi+'\nAlamat: '+(b.alamat||'-')+'\nCatatan: '+(b.catatan||'-')+'\nTotal: '+fmt(b.harga)+'\n\nBuka aplikasi Shaka Barber, klik Terima kalau mau ambil job ini ya ✂️';
-  window.open(waLink('081200000002',pesanBarber),'_blank');
-  alert('Berhasil diatur! WA ke Barberman sudah dibuka.');
-}
-function infoKeCustomer(id){
-  var b=bookings.find(function(x){return x.id===id}); if(!b) return;
-  if(b.status!=='Diterima Barberman'){alert('Barberman belum Terima job ini! Tunggu barberman Terima dulu.');return;}
-  var pesan='*SHAKA BARBER - BOOKING KAMU DIKONFIRMASI!*\n\nHalo '+b.custNama+' 🙏\n\nYang akan mencukur kamu:\n✂️ Barberman: *'+b.barberman+'*\n💺 Kursi: *'+b.kursi+'*\n🕐 Jam: *'+b.jam+'*\n📅 Tanggal: '+b.tgl+'\n📍 Lokasi: '+b.lokasi+'\nLayanan: '+b.layanan+'\nTotal: '+fmt(b.harga)+'\n\nDatang 10 menit lebih awal ya! Terima kasih sudah booking di Shaka Barber 💈';
-  window.open(waLink(b.custHP,pesan),'_blank');
-  alert('WA Info ke Customer sudah dibuka!');
-}
-function downloadPDFCustomer(){
-  var rows=customers.map(function(c,i){return '<tr><td style="padding:8px;border:1px solid #ddd;">'+(i+1)+'</td><td style="padding:8px;border:1px solid #ddd;">'+c.nama+'</td><td style="padding:8px;border:1px solid #ddd;">'+c.hp+'</td><td style="padding:8px;border:1px solid #ddd;">'+c.point+' Point</td><td style="padding:8px;border:1px solid #ddd;">'+c.totalCukur+'x</td><td style="padding:8px;border:1px solid #ddd;">'+c.joined+'</td></tr>';}).join('');
-  var html='<html><head><meta charset="utf-8"><title>Database Customer Shaka Barber</title></head><body style="font-family:sans-serif;padding:20px;"><h2>SHAKA BARBER - Database Customer</h2><p>Dibuat: '+new Date().toLocaleString('id-ID')+'</p><table style="width:100%;border-collapse:collapse;"><tr style="background:#111;color:#fff;"><th>No</th><th>Nama</th><th>HP</th><th>Point</th><th>Total Cukur</th><th>Join</th></tr>'+rows+'</table><script>window.print()<\/script></body></html>';
-  var w=window.open('','_blank'); w.document.write(html); w.document.close();
-}
-function downloadPDFLaporan(){
-  var selesai=bookings.filter(function(b){return b.status==='Selesai'});
-  var total=selesai.reduce(function(a,b){return a+Number(b.harga||0)},0);
-  var rows=selesai.map(function(b,i){return '<tr><td style="padding:8px;border:1px solid #ddd;">'+(i+1)+'</td><td style="padding:8px;border:1px solid #ddd;">'+b.tgl+' '+b.jam+'</td><td style="padding:8px;border:1px solid #ddd;">'+b.custNama+'</td><td style="padding:8px;border:1px solid #ddd;">'+b.barberman+'</td><td style="padding:8px;border:1px solid #ddd;">'+b.layanan+'</td><td style="padding:8px;border:1px solid #ddd;">'+fmt(b.harga)+'</td></tr>';}).join('');
-  var html='<html><head><meta charset="utf-8"><title>Laporan Shaka Barber</title></head><body style="font-family:sans-serif;padding:20px;"><h2>SHAKA BARBER - Laporan Admin</h2><p>Total Selesai: '+selesai.length+' • Total Omset: '+fmt(total)+'</p><table style="width:100%;border-collapse:collapse;"><tr style="background:#111;color:#fff;"><th>No</th><th>Tanggal</th><th>Customer</th><th>Barberman</th><th>Layanan</th><th>Harga</th></tr>'+rows+'</table><script>window.print()<\/script></body></html>';
-  var w=window.open('','_blank'); w.document.write(html); w.document.close();
-}
-function sharePromo(){
-  var judul=document.getElementById('promoJudul').value||'Promo Shaka Barber';
-  var isi=document.getElementById('promoIsi').value||'Yuk cukur di Shaka Barber hari ini! Outlet 25rb aja!';
-  var pesan='*'+judul+'*\n\n'+isi+'\n\n📍 Shaka Barber\n📲 Booking: buka aplikasi Shaka Barber / WA Admin';
-  window.open('https://wa.me/?text='+encodeURIComponent(pesan),'_blank');
-}
-function kirimWAAllCustomer(){
-  var judul=prompt('Judul broadcast ke semua customer:','Promo Shaka Barber Hari Ini'); if(!judul) return;
-  var pesan='*'+judul+'*\n\nHalo, pelanggan setia Shaka Barber! Yuk mampir cukur hari ini 💈\n\nOutlet Potong Rambut 25rb, Komplit 35rb. Panggilan 35rb / 45rb.\n\nBooking langsung di aplikasi Shaka Barber ya!';
-  window.open('https://wa.me/?text='+encodeURIComponent(pesan),'_blank');
-}
-function terimaJob(id,terima){
-  var b=bookings.find(function(x){return x.id===id}); if(!b) return;
-  b.status=terima?'Diterima Barberman':'Ditolak Barberman';
-  notifs.unshift({id:Date.now(),text:(terima?'✅':'❌')+' Barberman '+b.barberman+' '+(terima?'MENYETUJUI':'MENOLAK')+' job '+b.custNama+' - '+b.tgl+' '+b.jam+' ('+b.layanan+')',tgl:todayStr()});
-  saveAll(); renderAll();
-  alert(terima?'Job diterima! Admin sudah dapat notif.':'Job ditolak. Admin akan atur barberman lain.');
-  if(terima){
-    var pesan='*SHAKA BARBER - NOTIF ADMIN*\n\nBarberman '+b.barberman+' MENYETUJUI job:\nCustomer: '+b.custNama+'\nTanggal: '+b.tgl+' Jam: '+b.jam+'\nKursi: '+b.kursi+'\n\nSilakan info ke customer ya!';
-    window.open(waLink(ADMIN_HP,pesan),'_blank');
-  }
-}
-function selesaiJob(id){
-  var b=bookings.find(function(x){return x.id===id}); if(!b) return;
-  if(!confirm('Yakin job ini sudah selesai? Customer akan dapat +1 point.')) return;
-  b.status='Selesai';
-  if(b.layanan.indexOf('Gratis')===-1){
-    var c=customers.find(function(x){return x.hp===b.custHP});
-    if(c){c.point+=1; c.totalCukur+=1;} else {customers.push({nama:b.custNama,hp:b.custHP,point:1,totalCukur:1,joined:todayStr()});}
-  } else {
-    var c2=customers.find(function(x){return x.hp===b.custHP}); if(c2) c2.totalCukur+=1;
-  }
-  notifs.unshift({id:Date.now(),text:'✅ Job Selesai: '+b.barberman+' selesai cukur '+b.custNama+' - '+fmt(b.harga),tgl:todayStr()});
-  saveAll(); renderAll(); alert('Job selesai! Laporan otomatis masuk ke Admin & Barberman. Customer +1 point.');
-}
-function renderAll(){
-  if(!currentUser) return;
-  var c=customers.find(function(x){return x.hp===currentUser.hp})||{point:0,totalCukur:0};
-  document.getElementById('custNama').innerText=currentUser.nama;
-  document.getElementById('custPoint').innerText=c.point+' dari 10 Poin';
-  document.getElementById('custPointBar').style.width=(Math.min(c.point,10)/10*100)+'%';
-  document.getElementById('custPointTxt').innerText=c.point>=10?'Selamat! Kamu bisa tukar 10 point jadi gratis cukur 1x!':'Cukur 1x = 1 point. Kurang '+(10-c.point)+' point lagi untuk gratis cukur!';
-  document.getElementById('btnTukarPoint').classList.toggle('hidden',c.point<10);
-  document.getElementById('custTotalCukur').innerText=c.totalCukur;
-  var myBook=bookings.filter(function(b){return b.custHP===currentUser.hp});
-  document.getElementById('custAktif').innerText=myBook.filter(function(b){return b.status!=='Selesai'&&b.status!=='Ditolak Barberman'}).length;
-  document.getElementById('custReview').innerText=reviews.filter(function(r){return r.custNama===currentUser.nama}).length;
-  document.getElementById('listBookingCust').innerHTML=myBook.map(function(b){return '<div class="item"><div class="item-row"><div><b>'+b.layanan+'</b> <span class="badge '+(b.status==='Menunggu Admin'?'menunggu':b.status==='Diatur Admin'?'diatur':b.status==='Diterima Barberman'?'diterima':b.status==='Selesai'?'selesai':'ditolak')+'">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+'</div><div>Barberman: <b>'+b.barberman+'</b> • '+fmt(b.harga)+'</div></div></div></div>';}).join('')||'<p class="muted">Belum ada booking.</p>';
-  document.getElementById('listReviewCust').innerHTML=reviews.filter(function(r){return r.custNama===currentUser.nama}).map(function(r){return '<div class="item">⭐ '+r.bintang+' - '+r.barber+'<div class="muted">'+r.tgl+'</div><div>'+r.text+'</div></div>';}).join('');
-  var today=todayStr();
-  var hariIni=bookings.filter(function(b){return b.tgl===today});
-  var omsetHari=bookings.filter(function(b){return b.tgl===today&&b.status==='Selesai'}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-  var mingguIni=bookings.filter(function(b){return b.status==='Selesai'&&Math.abs(new Date(b.tgl)-new Date(today))<7*86400000}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-  var bulanIni=bookings.filter(function(b){return b.status==='Selesai'&&b.tgl.slice(0,7)===today.slice(0,7)}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-  document.getElementById('admHariIni').innerText=hariIni.length;
-  document.getElementById('admOmsetHari').innerText=fmt(omsetHari);
-  document.getElementById('admTotalCust').innerText=customers.length;
-  document.getElementById('admOmsetMinggu').innerText=fmt(mingguIni);
-  document.getElementById('admOmsetBulan').innerText=fmt(bulanIni);
-  var mg=[0,0,0,0]; bookings.filter(function(b){return b.status==='Selesai'}).forEach(function(b){var day=Number(b.tgl.split('-')[2]||1); var idx=Math.min(3,Math.floor((day-1)/7)); mg[idx]+=Number(b.harga||0);});
-  var max=Math.max.apply(null,mg.concat([1]));
-  document.getElementById('chartAdmin').innerHTML=mg.map(function(v,i){var h=Math.max(28,(v/max)*130);return '<div class="bar-wrap"><div class="bar" style="height:'+h+'px;">'+fmt(v)+'</div><div style="font-size:12px;margin-top:6px;">Minggu '+(i+1)+'</div></div>';}).join('');
-  document.getElementById('listBookingAdmin').innerHTML=bookings.map(function(b){
-    var btnAtur=b.status==='Menunggu Admin'?'<button class="btn gold" style="width:auto;padding:10px 14px;" onclick="aturBooking('+b.id+')">🛠️ Atur Barberman</button>':'';
-    var btnInfo=b.status==='Diterima Barberman'?'<button class="btn green" style="width:auto;padding:10px 14px;" onclick="infoKeCustomer('+b.id+')">📲 Info ke Customer</button>':'';
-    return '<div class="item"><div class="item-row"><div><b>'+b.custNama+'</b> <span class="badge '+(b.status==='Menunggu Admin'?'menunggu':b.status==='Diatur Admin'?'diatur':b.status==='Diterima Barberman'?'diterima':b.status==='Selesai'?'selesai':'ditolak')+'">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+' • '+b.layanan+'</div><div>Barberman: <b>'+b.barberman+'</b> • '+fmt(b.harga)+' • HP: '+b.custHP+'</div></div></div><div style="display:flex;gap:8px;margin-top:10px;">'+btnAtur+btnInfo+'</div></div>';
-  }).join('')||'<p class="muted">Belum ada booking.</p>';
-  document.getElementById('listNotifAdmin').innerHTML=notifs.slice(0,10).map(function(n){return '<div class="item">'+n.text+'<div class="muted">'+n.tgl+'</div></div>';}).join('')||'<p class="muted">Belum ada notif.</p>';
-  document.getElementById('listCustomerAdmin').innerHTML=customers.map(function(c){return '<div class="item"><div class="item-row"><div><b>'+c.nama+'</b><div class="muted">'+c.hp+' • Join '+c.joined+'</div></div><div style="text-align:right;"><b>'+c.point+' Point</b><div class="muted">'+c.totalCukur+'x Cukur</div></div></div></div>';}).join('')||'<p class="muted">Belum ada customer.</p>';
-  document.getElementById('listBarberAdmin').innerHTML=BARBER_LIST.map(function(name){
-    var jobs=bookings.filter(function(b){return b.barberman===name});
-    var selesai=jobs.filter(function(b){return b.status==='Selesai'});
-    var omset=selesai.reduce(function(a,b){return a+Number(b.harga||0)},0);
-    var rev=reviews.filter(function(r){return r.barber===name});
-    var avg=rev.length?(rev.reduce(function(a,r){return a+r.bintang},0)/rev.length).toFixed(1):'0';
-    return '<div class="item"><div class="item-row"><div><b>✂️ '+name+'</b><div class="muted">Job: '+jobs.length+' • Selesai: '+selesai.length+' • Rating ⭐ '+avg+' ('+rev.length+' review)</div></div><b style="color:#b9972f;">'+fmt(omset)+'</b></div></div>';
-  }).join('');
-  document.getElementById('listReviewAdmin').innerHTML=reviews.map(function(r){return '<div class="item">⭐ '+r.bintang+' - <b>'+r.barber+'</b> dari '+r.custNama+'<div class="muted">'+r.tgl+'</div><div>'+r.text+'</div></div>';}).join('')||'<p class="muted">Belum ada review.</p>';
-  document.getElementById('listKeuanganAdmin').innerHTML=BARBER_LIST.map(function(name){
-    var selesai=bookings.filter(function(b){return b.barberman===name&&b.status==='Selesai'});
-    var omset=selesai.reduce(function(a,b){return a+Number(b.harga||0)},0);
-    return '<div class="item"><div class="item-row"><div><b>'+name+'</b><div class="muted">'+selesai.length+' job selesai</div></div><b>'+fmt(omset)+'</b></div></div>';
-  }).join('');
-  if(currentRole==='barberman'){
-    var myJobs=bookings.filter(function(b){return b.barberman===currentUser.nama});
-    var mySelesai=myJobs.filter(function(b){return b.status==='Selesai'});
-    var hari=mySelesai.filter(function(b){return b.tgl===today}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-    var mgB=mySelesai.filter(function(b){return Math.abs(new Date(b.tgl)-new Date(today))<7*86400000}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-    var bln=mySelesai.filter(function(b){return b.tgl.slice(0,7)===today.slice(0,7)}).reduce(function(a,b){return a+Number(b.harga||0)},0);
-    document.getElementById('barberNama').innerText=currentUser.nama;
-    document.getElementById('barbHari').innerText=fmt(hari);
-    document.getElementById('barbMinggu').innerText=fmt(mgB);
-    document.getElementById('barbBulan').innerText=fmt(bln);
-    document.getElementById('barbSelesai').innerText=mySelesai.length;
-    document.getElementById('barbTolak').innerText=myJobs.filter(function(b){return b.status==='Ditolak Barberman'}).length;
-    var myRev=reviews.filter(function(r){return r.barber===currentUser.nama});
-    var myAvg=myRev.length?(myRev.reduce(function(a,r){return a+r.bintang},0)/myRev.length).toFixed(1):'0';
-    document.getElementById('barbRating').innerText='⭐ '+myAvg+' ('+myRev.length+')';
-    var mg2=[0,0,0,0]; mySelesai.forEach(function(b){var day=Number(b.tgl.split('-')[2]||1); var idx=Math.min(3,Math.floor((day-1)/7)); mg2[idx]+=Number(b.harga||0);});
-    var max2=Math.max.apply(null,mg2.concat([1]));
-    document.getElementById('chartBarber').innerHTML=mg2.map(function(v,i){var h=Math.max(28,(v/max2)*130);return '<div class="bar-wrap"><div class="bar" style="height:'+h+'px;">'+fmt(v)+'</div><div style="font-size:12px;margin-top:6px;">Minggu '+(i+1)+'</div></div>';}).join('');
-    document.getElementById('listJobBarber').innerHTML=myJobs.filter(function(b){return b.status==='Diatur Admin'}).map(function(b){return '<div class="item"><b>'+b.custNama+' - '+b.layanan+'</b><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+' • '+fmt(b.harga)+'</div><div class="muted">Alamat: '+(b.alamat||'-')+' • Catatan: '+(b.catatan||'-')+'</div><div style="display:flex;gap:8px;margin-top:10px;"><button class="btn green" style="margin:0;flex:1;" onclick="terimaJob('+b.id+',true)">✅ TERIMA</button><button class="btn red" style="margin:0;flex:1;" onclick="terimaJob('+b.id+',false)">❌ TOLAK</button></div></div>';}).join('')||'<p class="muted">Tidak ada job baru. Tunggu admin atur ya.</p>';
-    document.getElementById('listJobSaya').innerHTML=myJobs.filter(function(b){return b.status==='Diterima Barberman'||b.status==='Selesai'}).map(function(b){
-      var btn=b.status==='Diterima Barberman'?'<button class="btn gold" style="margin-top:10px;" onclick="selesaiJob('+b.id+')">✅ KLIK SELESAI - CUKUR SELESAI</button>':'<span class="badge selesai">Selesai • '+fmt(b.harga)+'</span>';
-      return '<div class="item"><b>'+b.custNama+' - '+b.layanan+'</b> <span class="badge '+(b.status==='Diterima Barberman'?'diterima':'selesai')+'">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+'</div>'+btn+'</div>';
-    }).join('')||'<p class="muted">Belum ada job yang diterima.</p>';
-    document.getElementById('listReviewBarber').innerHTML=myRev.map(function(r){return '<div class="item">⭐ '+r.bintang+' dari '+r.custNama+'<div>'+r.text+'</div><div class="muted">'+r.tgl+'</div></div>';}).join('')||'<p class="muted">Belum ada review.</p>';
-  }
-}
-document.getElementById('bookTgl').value=todayStr();
-setBintang(5); updateHarga();
+function waLink(no,t){return 'https://wa.me/62'+String(no).replace(/^0/,'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(t)}
+function getHarga(){if(layananPilih==='Gratis')return{base:0,total:0};var base=HARGA[lokasiPilih][layananPilih]||0;var tb=document.getElementById('bookKumis').checked?TAMBAHAN_KUMIS:0;return{base:base,total:base+tb}}
+function updateHarga(){var h=getHarga();document.getElementById('hargaTampil').innerText=lokasiPilih+' • '+layananPilih;document.getElementById('totalTampil').innerText=fmt(h.total)}
+function setRole(r,el){currentRole=r;document.querySelectorAll('#page-login .tabs button').forEach(function(b){b.classList.remove('active')});el.classList.add('active');document.getElementById('adminInfo').style.display=r==='admin'?'block':'none'}
+function setLokasi(l,el){lokasiPilih=l;document.getElementById('locOutlet').classList.toggle('active',l==='Outlet');document.getElementById('locRumah').classList.toggle('active',l==='Panggilan');updateHarga()}
+function setLayanan(v,el){layananPilih=v;document.querySelectorAll('#layananChips .chip').forEach(function(b){b.classList.remove('active')});if(el)el.classList.add('active');updateHarga()}
+function setLayananFromCat(v){if(v==='Kumis'){document.getElementById('bookKumis').checked=true;layananPilih='Komplit'}else{layananPilih=v} updateHarga();alert('Kategori dipilih: '+v)}
+function setBintang(n){bintangPilih=n;var s=document.querySelectorAll('#starsInput span');s.forEach(function(el,i){el.innerText=i<n?'★':'☆'})}
+function goHome(){window.scrollTo({top:0,behavior:'smooth'})}
+function goBooking(){var el=document.querySelector('#page-customer .card:nth-child(6)');if(el)el.scrollIntoView({behavior:'smooth'})}
+function goAdmin(){if(currentRole==='admin')document.getElementById('page-admin').scrollIntoView({behavior:'smooth'});else alert('Login sebagai Admin untuk lihat History / Tracking')}
+function klaimPromo(){alert('Promo diklaim! Kode: RAME20 - Diskon 20% Potong Pertama')}
+function filterHome(v){var cards=document.querySelectorAll('#barberListHome .barber-row');cards.forEach(function(c){c.style.display=c.innerText.toLowerCase().indexOf(v.toLowerCase())>-1?'flex':'none'})}
+function logout(){currentUser=null;document.getElementById('page-login').classList.remove('hidden');['page-customer','page-admin','page-barber'].forEach(function(id){document.getElementById(id).classList.add('hidden')});document.getElementById('btnLogout').classList.add('hidden');document.getElementById('topUser').innerText='Belum Login';window.scrollTo({top:0})}
+function doLogin(){var nama=document.getElementById('loginNama').value.trim();var hp=document.getElementById('loginHP').value.trim();if(!nama||!hp){alert('Isi Nama & HP dulu!');return} if(currentRole==='admin'&&!(nama===ADMIN_NAMA&&hp===ADMIN_HP)){alert('Login Admin salah! Demo: Admin Shaka / 081200000001');return} if(currentRole==='barberman'&&BARBER_LIST.indexOf(nama)===-1){alert('Barberman tidak ditemukan! Demo: Raka / Dimas / Fajar');return} currentUser={nama:nama,hp:hp,role:currentRole};if(currentRole==='customer'){var ex=customers.find(function(c){return c.hp===hp});if(!ex)customers.push({nama:nama,hp:hp,point:0,totalCukur:0,joined:todayStr()});else ex.nama=nama;saveAll()} document.getElementById('topUser').innerText=nama+' • '+currentRole;document.getElementById('btnLogout').classList.remove('hidden');document.getElementById('page-login').classList.add('hidden');['page-customer','page-admin','page-barber'].forEach(function(id){document.getElementById(id).classList.add('hidden')});if(currentRole==='customer')document.getElementById('page-customer').classList.remove('hidden');if(currentRole==='admin')document.getElementById('page-admin').classList.remove('hidden');if(currentRole==='barberman')document.getElementById('page-barber').classList.remove('hidden');renderAll();alert('Selamat datang, '+nama+'!')}
+function buatBooking(){if(!currentUser){alert('Login dulu sebagai Customer!');return} var alamat=document.getElementById('bookAlamat').value;var catatan=document.getElementById('bookCatatan').value;var kumis=document.getElementById('bookKumis').checked;if(lokasiPilih==='Panggilan'&&!alamat){alert('Isi alamat dulu kalau Panggil ke Rumah!');return} var h=getHarga();var label=layananPilih==='Gratis'?'Paket Gratis (Tukar Poin)':layananPilih+(kumis?' + Kumis / Jenggot':'');if(layananPilih==='Gratis'){var c=customers.find(function(x){return x.hp===currentUser.hp});if(!c||c.point<10){alert('Point belum 10!');return} c.point-=10} var b={id:Date.now(),custNama:currentUser.nama,custHP:currentUser.hp,lokasi:lokasiPilih,layanan:label,harga:h.total,tgl:tglPilih||todayStr(),jam:jamPilih,kursi:lokasiPilih==='Outlet'?kursiPilih:'-',alamat:alamat,catatan:catatan,status:'Menunggu Admin',barberman:barberPilih,created:todayStr()};bookings.unshift(b);saveAll();renderAll();window.open(waLink(ADMIN_HP,'*SHAKA BARBER - BOOKING BARU*\nNama: '+b.custNama+'\nLayanan: '+b.layanan+'\nLokasi: '+b.lokasi+'\nTanggal: '+b.tgl+' Jam: '+b.jam+' Kursi: '+b.kursi+'\nTotal: '+fmt(b.harga)),'_blank');alert('Booking terkirim! Total: '+fmt(h.total))}
+function tukarPoint(){alert('Point 10 siap ditukar! Pilih layanan Gratis di form booking ya.');document.querySelectorAll('#layananChips .chip')[2].click()}
+function kirimReview(){var barber=document.getElementById('revBarber').value;var text=document.getElementById('revText').value.trim();if(!text){alert('Isi ulasannya dulu!');return} reviews.unshift({id:Date.now(),custNama:currentUser.nama,barber:barber,bintang:bintangPilih,text:text,tgl:todayStr()});saveAll();renderAll();alert('Terima kasih reviewnya!');document.getElementById('revText').value=''}
+function shareGoogleMaps(){window.open('https://wa.me/?text='+encodeURIComponent('Yuk review Shaka Barber di Google Maps! https://maps.google.com/?q=Shaka+Barber'),'_blank')}
+function aturBooking(id){var b=bookings.find(function(x){return x.id===id});if(!b)return;var barber=prompt('Barberman (Raka / Dimas / Fajar):','Raka');if(!barber)return;var kursi=prompt('Kursi:','Kursi 1');if(!kursi)return;var jam=prompt('Jam:','14:00');if(!jam)return;b.barberman=barber;b.kursi=kursi;b.jam=jam;b.status='Diatur Admin';saveAll();renderAll();window.open(waLink('081200000002','*JOB BARU*\nCustomer: '+b.custNama+'\nLayanan: '+b.layanan+'\n'+b.tgl+' Jam '+b.jam+' Kursi '+b.kursi+'\nTotal: '+fmt(b.harga)),'_blank');alert('Berhasil diatur!')}
+function infoKeCustomer(id){var b=bookings.find(function(x){return x.id===id});if(!b)return;if(b.status!=='Diterima Barberman'){alert('Barberman belum Terima!');return} window.open(waLink(b.custHP,'*SHAKA BARBER - BOOKING DIKONFIRMASI*\nHalo '+b.custNama+'\nBarberman: '+b.barberman+'\nKursi: '+b.kursi+' Jam: '+b.jam+' Tanggal: '+b.tgl+'\nLayanan: '+b.layanan+' Total: '+fmt(b.harga)),'_blank')}
+function downloadPDFCustomer(){var rows=customers.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+c.nama+'</td><td>'+c.hp+'</td><td>'+c.point+'</td><td>'+c.totalCukur+'</td></tr>'}).join('');var w=window.open('','_blank');w.document.write('<h2>SHAKA BARBER - Database Customer</h2><table border=1 cellpadding=8><tr><th>No</th><th>Nama</th><th>HP</th><th>Point</th><th>Total</th></tr>'+rows+'</table><script>window.print()<\/script>');w.document.close()}
+function downloadPDFLaporan(){var s=bookings.filter(function(b){return b.status==='Selesai'});var t=s.reduce(function(a,b){return a+Number(b.harga||0)},0);var rows=s.map(function(b,i){return '<tr><td>'+(i+1)+'</td><td>'+b.tgl+'</td><td>'+b.custNama+'</td><td>'+b.barberman+'</td><td>'+b.layanan+'</td><td>'+fmt(b.harga)+'</td></tr>'}).join('');var w=window.open('','_blank');w.document.write('<h2>SHAKA BARBER - Laporan</h2><p>Total: '+fmt(t)+'</p><table border=1 cellpadding=8><tr><th>No</th><th>Tgl</th><th>Customer</th><th>Barber</th><th>Layanan</th><th>Harga</th></tr>'+rows+'</table><script>window.print()<\/script>');w.document.close()}
+function sharePromo(){var j=document.getElementById('promoJudul').value||'Promo Shaka Barber';var isi=document.getElementById('promoIsi').value||'Yuk cukur di Shaka Barber! Outlet 25rb aja!';window.open('https://wa.me/?text='+encodeURIComponent('*'+j+'*\n\n'+isi),'_blank')}
+function kirimWAAllCustomer(){window.open('https://wa.me/?text='+encodeURIComponent('*Promo Shaka Barber*\nHalo pelanggan setia! Yuk cukur hari ini. Outlet 25rb, Komplit 35rb. Panggilan 35rb / 45rb.'),'_blank')}
+function terimaJob(id,ok){var b=bookings.find(function(x){return x.id===id});if(!b)return;b.status=ok?'Diterima Barberman':'Ditolak Barberman';notifs.unshift({id:Date.now(),text:(ok?'✅ ':'❌ ')+b.barberman+' '+(ok?'MENYETUJUI':'MENOLAK')+' job '+b.custNama+' - '+b.tgl+' '+b.jam,tgl:todayStr()});saveAll();renderAll();alert(ok?'Job diterima!':'Job ditolak.');if(ok)window.open(waLink(ADMIN_HP,'Barberman '+b.barberman+' MENYETUJUI job '+b.custNama+' '+b.tgl+' '+b.jam),'_blank')}
+function tolakSemua(){var j=bookings.find(function(b){return b.status==='Diatur Admin'});if(j)terimaJob(j.id,false);else alert('Tidak ada job baru.')}
+function terimaSemua(){var j=bookings.find(function(b){return b.status==='Diatur Admin'});if(j)terimaJob(j.id,true);else alert('Tidak ada job baru.')}
+function selesaiJob(id){var b=bookings.find(function(x){return x.id===id});if(!b)return;if(!confirm('Yakin sudah selesai? Customer +1 point.'))return;b.status='Selesai';if(b.layanan.indexOf('Gratis')===-1){var c=customers.find(function(x){return x.hp===b.custHP});if(c){c.point+=1;c.totalCukur+=1}else customers.push({nama:b.custNama,hp:b.custHP,point:1,totalCukur:1,joined:todayStr()})}else{var c2=customers.find(function(x){return x.hp===b.custHP});if(c2)c2.totalCukur+=1}notifs.unshift({id:Date.now(),text:'✅ Job Selesai: '+b.barberman+' - '+b.custNama+' - '+fmt(b.harga),tgl:todayStr()});saveAll();renderAll();alert('Job selesai! Customer +1 point.')}
+function buildChips(){var today=new Date();var tglHtml='';for(var i=0;i<6;i++){var d=new Date(today);d.setDate(today.getDate()+i);var label=d.toLocaleDateString('id-ID',{weekday:'short'})+' '+d.getDate();var val=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(i===1)tglPilih=val;tglHtml+='<button class="chip '+(i===1?'active':'')+'" onclick="tglPilih=\''+val+'\';document.querySelectorAll(\'#tglChips .chip\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\')">'+label+'</button>'}document.getElementById('tglChips').innerHTML=tglHtml;var jams=['13:30','13:00','14:00','14:30','15:30','15:00','16:30','16:00'];document.getElementById('jamChips').innerHTML=jams.map(function(j){return '<button class="chip '+(j==='13:00'?'active':'')+'" onclick="jamPilih=\''+j+'\';document.querySelectorAll(\'#jamChips .chip\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\')">'+j+'</button>'}).join('');document.getElementById('kursiChips').innerHTML=['Kursi 1','Kursi 2','Kursi 3'].map(function(k,idx){return '<button class="chip '+(idx===2?'active':'')+'" onclick="kursiPilih=\''+k+'\';document.querySelectorAll(\'#kursiChips .chip\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\')">Kursi '+(idx+1)+(idx===2?' • Tersedia':'')+'</button>'}).join('');document.getElementById('barberPicker').innerHTML=BARBER_LIST.map(function(n,idx){return '<div class="barber-row '+(idx===0?'active':'')+'" onclick="barberPilih=\''+n+'\';document.querySelectorAll(\'#barberPicker .barber-row\').forEach(function(x){x.classList.remove(\'active\')});this.classList.add(\'active\')"><div class="avatar">'+n[0]+'</div><div style="flex:1;"><b>'+n+' ✓</b><div class="muted">Barber • 4.9 ★ (128 ulasan)</div></div><b>~25</b></div>'}).join('');var homeBarbers=[{n:'Raka',r:'4.8',u:'127 ulasan',e:'3 thn pengalaman'},{n:'Dimas',r:'4.9',u:'98 ulasan',e:'2 thn pengalaman'},{n:'Fajar',r:'4.7',u:'76 ulasan',e:'4 thn pengalaman'}];document.getElementById('barberListHome').innerHTML=homeBarbers.map(function(b){return '<div class="barber-row" style="border:0;border-bottom:1px solid #EEE;border-radius:0;" onclick="barberPilih=\''+b.n+'\';alert(\'Barber dipilih: '+b.n+'\')"><div class="avatar">'+b.n[0]+'</div><div style="flex:1;"><b>'+b.n+'</b><div style="color:#F5A623;">★★★★★</div><div class="muted">'+b.r+' • '+b.u+' • '+b.e+'</div></div><span>›</span></div>'}).join('')}
+function renderAll(){if(!currentUser)return;var c=customers.find(function(x){return x.hp===currentUser.hp})||{point:0,totalCukur:0};document.getElementById('custNama').innerText=currentUser.nama;document.getElementById('custPoint').innerText=c.point+' / 10';document.getElementById('custPct').innerText=Math.min(c.point,10)*10+'%';document.getElementById('custPointBar').style.width=(Math.min(c.point,10)*10)+'%';document.getElementById('custPointTxt').innerText=c.point>=10?'Selamat! Bisa tukar 10 point jadi gratis cukur!':(10-c.point)+' poin lagi untuk gratis cukur!';document.getElementById('btnTukarPoint').classList.toggle('hidden',c.point<10);var my=bookings.filter(function(b){return b.custHP===currentUser.hp});document.getElementById('listBookingCust').innerHTML=my.map(function(b){return '<div class="item"><b>'+b.layanan+'</b> <span class="badge">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+'</div><div>Barberman: <b>'+b.barberman+'</b> • '+fmt(b.harga)+'</div></div>'}).join('')||'<p class="muted">Belum ada booking.</p>';document.getElementById('listReviewCust').innerHTML=reviews.filter(function(r){return r.custNama===currentUser.nama}).map(function(r){return '<div class="item">★ '+r.bintang+' - '+r.barber+'<div>'+r.text+'</div></div>'}).join('');var today=todayStr();document.getElementById('admHariIni').innerText=bookings.filter(function(b){return b.tgl===today}).length;document.getElementById('admOmsetHari').innerText=fmt(bookings.filter(function(b){return b.tgl===today&&b.status==='Selesai'}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('admTotalCust').innerText=customers.length;document.getElementById('admOmsetMinggu').innerText=fmt(bookings.filter(function(b){return b.status==='Selesai'&&Math.abs(new Date(b.tgl)-new Date(today))<7*86400000}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('admOmsetBulan').innerText=fmt(bookings.filter(function(b){return b.status==='Selesai'&&b.tgl.slice(0,7)===today.slice(0,7)}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('listBookingAdmin').innerHTML=bookings.map(function(b){var btnAtur=b.status==='Menunggu Admin'?'<button class="btn btn-gold" style="width:auto;padding:10px 14px;" onclick="aturBooking('+b.id+')">Atur Barberman</button>':'';var btnInfo=b.status==='Diterima Barberman'?'<button class="btn btn-black" style="width:auto;padding:10px 14px;" onclick="infoKeCustomer('+b.id+')">Info ke Customer</button>':'';return '<div class="item"><b>'+b.custNama+'</b> <span class="badge">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+' • '+b.layanan+'</div><div>Barberman: <b>'+b.barberman+'</b> • '+fmt(b.harga)+' • '+b.custHP+'</div><div style="display:flex;gap:8px;">'+btnAtur+btnInfo+'</div></div>'}).join('')||'<p class="muted">Belum ada booking.</p>';document.getElementById('listNotifAdmin').innerHTML=notifs.slice(0,10).map(function(n){return '<div class="item">'+n.text+'</div>'}).join('')||'<p class="muted">Belum ada notif.</p>';document.getElementById('listCustomerAdmin').innerHTML=customers.map(function(cc){return '<div class="item"><b>'+cc.nama+'</b><div class="muted">'+cc.hp+'</div><div>'+cc.point+' Point • '+cc.totalCukur+'x Cukur</div></div>'}).join('')||'<p class="muted">Belum ada customer.</p>';document.getElementById('listBarberAdmin').innerHTML=BARBER_LIST.map(function(name){var jobs=bookings.filter(function(b){return b.barberman===name});var sel=jobs.filter(function(b){return b.status==='Selesai'});var om=sel.reduce(function(a,b){return a+Number(b.harga||0)},0);return '<div class="item"><b>'+name+'</b><div class="muted">Job: '+jobs.length+' • Selesai: '+sel.length+'</div><b class="gold">'+fmt(om)+'</b></div>'}).join('');document.getElementById('listReviewAdmin').innerHTML=reviews.map(function(r){return '<div class="item">★ '+r.bintang+' - <b>'+r.barber+'</b> dari '+r.custNama+'<div>'+r.text+'</div></div>'}).join('')||'<p class="muted">Belum ada review.</p>';document.getElementById('listKeuanganAdmin').innerHTML=BARBER_LIST.map(function(name){var sel=bookings.filter(function(b){return b.barberman===name&&b.status==='Selesai'});return '<div class="item"><b>'+name+'</b> - '+sel.length+' job - <b>'+fmt(sel.reduce(function(a,b){return a+Number(b.harga||0)},0))+'</b></div>'}).join('');if(currentRole==='barberman'){var mj=bookings.filter(function(b){return b.barberman===currentUser.nama});var ms=mj.filter(function(b){return b.status==='Selesai'});document.getElementById('barberNama').innerText=currentUser.nama;document.getElementById('barbHari').innerText=fmt(ms.filter(function(b){return b.tgl===today}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('barbMinggu').innerText=fmt(ms.filter(function(b){return Math.abs(new Date(b.tgl)-new Date(today))<7*86400000}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('barbBulan').innerText=fmt(ms.filter(function(b){return b.tgl.slice(0,7)===today.slice(0,7)}).reduce(function(a,b){return a+Number(b.harga||0)},0));document.getElementById('barbSelesai').innerText=ms.length;document.getElementById('barbTolak').innerText=mj.filter(function(b){return b.status==='Ditolak Barberman'}).length;var mr=reviews.filter(function(r){return r.barber===currentUser.nama});document.getElementById('barbRating').innerText=mr.length?(mr.reduce(function(a,r){return a+r.bintang},0)/mr.length).toFixed(1):'0';var first=mj[0];document.getElementById('detailJobBarber').innerHTML=first?'<div class="item"><b>Detail Job<br>'+first.custNama+'</b><div class="muted">'+first.layanan+'</div><div><b>'+fmt(first.harga)+'</b> • Hari Ini • Jam '+first.jam+' • Kursi '+first.kursi+'</div></div>':'<p class="muted">Belum ada job.</p>';document.getElementById('listJobBarber').innerHTML=mj.filter(function(b){return b.status==='Diatur Admin'}).map(function(b){return '<div class="item"><b>'+b.custNama+' - '+b.layanan+'</b><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.lokasi+' • '+b.kursi+' • '+fmt(b.harga)+'</div><div style="display:flex;gap:8px;"><button class="btn btn-gold" style="flex:1;" onclick="terimaJob('+b.id+',true)">TERIMA JOB</button><button class="btn btn-outline" style="flex:1;" onclick="terimaJob('+b.id+',false)">TOLAK</button></div></div>'}).join('')||'<p class="muted">Tidak ada job baru.</p>';document.getElementById('listJobSaya').innerHTML=mj.filter(function(b){return b.status==='Diterima Barberman'||b.status==='Selesai'}).map(function(b){var btn=b.status==='Diterima Barberman'?'<button class="btn btn-gold" onclick="selesaiJob('+b.id+')">KLIK SELESAI</button>':'<span class="badge">Selesai • '+fmt(b.harga)+'</span>';return '<div class="item"><b>'+b.custNama+' - '+b.layanan+'</b> <span class="badge">'+b.status+'</span><div class="muted">'+b.tgl+' • '+b.jam+' • '+b.kursi+'</div>'+btn+'</div>'}).join('')||'<p class="muted">Belum ada job.</p>';document.getElementById('listReviewBarber').innerHTML=mr.map(function(r){return '<div class="item">★ '+r.bintang+' dari '+r.custNama+'<div>'+r.text+'</div></div>'}).join('')||'<p class="muted">Belum ada review.</p>'}}
+buildChips();setBintang(5);updateHarga();
 </script>
 </body>
 </html>
